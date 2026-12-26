@@ -1,0 +1,55 @@
+
+<template>
+    <lightning-card title="Upload Your Music" icon-name="custom:custom63">
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                label="Song Name"
+                value={songName}
+                onchange={handleSongName}
+                required>
+            </lightning-input>
+
+            <lightning-input
+                label="Artist"
+                value={artist}
+                onchange={handleArtist}>
+            </lightning-input>
+
+            <lightning-input
+                label="Album"
+                value={album}
+                onchange={handleAlbum}>
+            </lightning-input>
+
+            <lightning-combobox
+                label="Genre"
+                value={genre}
+                options={genreOptions}
+                onchange={handleGenre}>
+            </lightning-combobox>
+
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Create Song"
+                    variant="brand"
+                    onclick={createSong}>
+                </lightning-button>
+            </div>
+
+            <template if:true={musicId}>
+                <div class="slds-m-top_medium">
+                    <lightning-file-upload
+                        label="Upload MP3"
+                        name="musicUploader"
+                        record-id={musicId}
+                        accept={acceptedFormats}
+                        onuploadfinished={handleUploadFinished}>
+                    </lightning-file-upload>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
+    
