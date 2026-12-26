@@ -1,0 +1,115 @@
+
+.music-container {
+    background: #111118;
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+    min-height: 400px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #c4a5ff;
+}
+
+.header p,
+.song-info p,
+.now-playing p {
+    color: #aaaab7;
+    margin-top: 5px;
+}
+
+.library h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.song-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.song-row:hover {
+    background: #292936;
+}
+
+.active-song {
+    background: #302640;
+    border-left: 3px solid #b995ff;
+}
+
+.song-icon {
+    background: #302a40;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.song-info p {
+    font-size: 12px;
+}
+
+.player {
+    background: #22222e;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.now-playing {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.now-playing h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.album-art {
+    background: linear-gradient(135deg, #7650a5, #29213f);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 22px 0;
+}
+
+.audio-element {
+    width: 100%;
+}
+
+.empty-message {
+    color: #aaaab7;
+    padding: 20px;
+    text-align: center;
+}
