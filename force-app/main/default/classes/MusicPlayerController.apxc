@@ -1,0 +1,50 @@
+public class MusicPlayerController {
+
+    @AuraEnabled(cacheable=true)
+    public static List<Music__c> getAllSongs() {
+        return [
+            SELECT Id,
+                   Name,
+                   Artist__c,
+                   Album__c,
+                   Genre__c,
+                   File_Document__c 
+            FROM Music__c
+            ORDER BY CreatedDate DESC
+        ];
+    }
+
+    @AuraEnabled
+    public static Id createMusic(
+        String songName,
+        String artist,
+        String album,
+        String genre
+    ) {
+        Music__c music = new Music__c(
+            Name = songName,
+            Artist__c = artist,
+            Album__c = album,
+            Genre__c = genre
+        );
+
+        insert music;
+        return music.Id;
+    }
+
+    @AuraEnabled
+    public static void updateMusicFile(
+        Id musicId,
+        String documentId
+    ) {
+        Music__c music = [
+            SELECT Id, File_Document__c 
+            FROM Music__c
+            WHERE Id = :musicId
+            LIMIT 1
+        ];
+
+        music.File_Document__c  = documentId;
+        update music;
+    }
+}
