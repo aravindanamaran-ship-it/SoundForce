@@ -1,0 +1,84 @@
+public class MusicPlayerControllers {
+
+       public class SongPlayerWrapper {
+
+        @AuraEnabled
+        public Id musicId { get; set; }
+
+        @AuraEnabled
+        public String songName { get; set; }
+
+        @AuraEnabled
+        public String artist { get; set; }
+
+        @AuraEnabled
+        public String album { get; set; }
+
+        @AuraEnabled
+        public String genre { get; set; }
+
+        @AuraEnabled
+        public Id contentVersionId { get; set; }
+    }
+
+
+@AuraEnabled(cacheable=true)
+public static List<SongPlayerWrapper> getSongsForPlayer() {
+
+    List<Music__c> musicRecords = [
+        SELECT Id, Name, Artist__c, Album__c, Genre__c,
+               File_Document__c
+        FROM Music__c
+        WHERE File_Document__c != null
+        WITH USER_MODE
+        ORDER BY CreatedDate DESC
+    ];
+
+    Set<Id> documentIds = new Set<Id>();
+
+    for (Music__c music : musicRecords) {
+        documentIds.add((Id) music.File_Document__c);
+    }
+
+    Map<Id, Id> documentVersionMap = new Map<Id, Id>();
+
+    for (ContentVersion version : [
+        SELECT Id, ContentDocumentId
+        FROM ContentVersion
+        WHERE ContentDocumentId IN :documentIds
+        AND IsLatest = true
+        WITH USER_MODE
+    ]) {
+        documentVersionMap.put(
+            version.ContentDocumentId,
+            version.Id
+        );
+    }
+
+    List<SongPlayerWrapper> songs = new List<SongPlayerWrapper>();
+
+    for (Music__c music : musicRecords) {
+
+        Id versionId = documentVersionMap.get(
+            (Id) music.File_Document__c
+        );
+
+        if (versionId == null) {
+            continue;
+        }
+
+        SongPlayerWrapper song = new SongPlayerWrapper();
+
+        song.musicId = music.Id;
+        song.songName = music.Name;
+        song.artist = music.Artist__c;
+        song.album = music.Album__c;
+        song.genre = music.Genre__c;
+        song.contentVersionId = versionId;
+
+        songs.add(song);
+    }
+
+    return songs;
+}
+}
