@@ -1,0 +1,122 @@
+
+<template>
+    <div class="music-container">
+
+        <div class="header">
+            <div>
+                <h1>SOUNDFORCE</h1>
+                <p>Your personal music experience</p>
+            </div>
+
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh"
+                onclick={loadSongs}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="library">
+            <h2>My Music Library</h2>
+
+            <template if:true={songs.length}>
+                <template for:each={songsWithState} for:item="song">
+
+                    <div key={song.musicId}
+                         class={song.rowClass}
+                         data-id={song.musicId}
+                         onclick={handleSongSelect}>
+
+                        <div class="song-icon">
+                            <lightning-icon
+                                icon-name="utility:music"
+                                size="medium"
+                                alternative-text="Music">
+                            </lightning-icon>
+                        </div>
+
+                        <div class="song-info">
+                            <h3>{song.songName}</h3>
+                            <p>{song.artist} • {song.genre}</p>
+                        </div>
+
+                        <template if:true={song.isCurrent}>
+                            <lightning-icon
+                                icon-name="utility:volume_high"
+                                size="small">
+                            </lightning-icon>
+                        </template>
+
+                        <lightning-icon
+                            icon-name="utility:play"
+                            size="small">
+                        </lightning-icon>
+
+                    </div>
+
+                </template>
+            </template>
+
+            <template if:false={songs.length}>
+                <p class="empty-message">
+                    No music uploaded yet.
+                </p>
+            </template>
+        </div>
+
+        <template if:true={currentSong}>
+
+            <div class="player">
+
+                <div class="now-playing">
+                    <div class="album-art">
+                        <lightning-icon
+                            icon-name="utility:music"
+                            size="large">
+                        </lightning-icon>
+                    </div>
+
+                    <div>
+                        <h2>{currentSong.songName}</h2>
+                        <p>{currentSong.artist}</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+
+                    <lightning-button-icon
+                        icon-name="utility:skip_back"
+                        alternative-text="Previous"
+                        onclick={handlePrevious}>
+                    </lightning-button-icon>
+
+                    <lightning-button-icon
+                        icon-name={playIcon}
+                        variant="brand"
+                        size="large"
+                        alternative-text="Play or Pause"
+                        onclick={togglePlayback}>
+                    </lightning-button-icon>
+
+                    <lightning-button-icon
+                        icon-name="utility:skip_forward"
+                        alternative-text="Next"
+                        onclick={handleNext}>
+                    </lightning-button-icon>
+
+                </div>
+
+                <audio
+                    class="audio-element"
+                    src={currentSongUrl}
+                    onended={handleSongEnded}
+                    onplay={handleAudioPlay}
+                    onpause={handleAudioPause}
+                    controls>
+                </audio>
+
+            </div>
+
+        </template>
+
+    </div>
+</template>
